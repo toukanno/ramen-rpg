@@ -1,1 +1,133 @@
-<\!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ラーメン屋主人公のRPG</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}h1{font-size:2.5rem;margin-bottom:.5rem}.sub{color:#94a3b8;margin-bottom:2rem}.badge{display:inline-block;padding:.4rem 1rem;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:999px;color:#38bdf8;font-size:.85rem;margin-bottom:1.5rem}.desc{max-width:400px;color:#94a3b8;line-height:1.8}.wip{margin-top:2rem;padding:1rem 2rem;background:rgba(255,255,255,.05);border-radius:8px;font-size:.85rem;color:#64748b}</style></head><body><div style="font-size:4rem;margin-bottom:1rem">🚧</div><h1>🍜 ラーメンRPG ラーメン屋主人公のRPG</h1><p class="sub">ramen-rpg</p><div class="badge">開発中</div><p class="desc">このアプリは現在開発中です。もうすぐ遊べるようになります！</p><div class="wip">🛠 Under Construction — Coming Soon</div></body></html>
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ラーメンRPG</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#1a0800,#0a0400);color:#fef3c7;min-height:100vh}
+.c{max-width:520px;margin:0 auto;padding:12px}
+h1{text-align:center;font-size:1.5rem;padding:8px 0;color:#fbbf24;text-shadow:0 0 20px rgba(251,191,36,.3)}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.bar-item{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.15);border-radius:10px;padding:8px;text-align:center}
+.bar-label{font-size:.6rem;color:#92400e}
+.bar-val{font-size:1rem;font-weight:700;color:#fbbf24}
+.panel{background:rgba(255,255,255,.04);border:1px solid rgba(251,191,36,.12);border-radius:14px;padding:14px;margin-bottom:12px}
+.panel h2{font-size:.9rem;color:#f59e0b;margin-bottom:10px}
+.bowl{text-align:center;font-size:4rem;margin:8px 0;position:relative}
+.bowl-desc{text-align:center;font-size:.75rem;color:#d97706;margin-bottom:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.opt{background:rgba(255,255,255,.06);border:1px solid rgba(251,191,36,.1);border-radius:10px;padding:10px 6px;text-align:center;cursor:pointer;transition:all .2s;user-select:none}
+.opt:hover{border-color:rgba(251,191,36,.4)}
+.opt:active{transform:scale(.95)}
+.opt.sel{border-color:#fbbf24;background:rgba(251,191,36,.15)}
+.opt-emoji{font-size:1.5rem}
+.opt-name{font-size:.7rem;margin-top:2px}
+.cust{display:flex;align-items:center;gap:12px;padding:10px;background:rgba(255,255,255,.04);border-radius:12px;margin-bottom:10px}
+.cust-emoji{font-size:2.5rem}
+.cust-info{flex:1}
+.cust-name{font-weight:700;font-size:.9rem}
+.cust-want{font-size:.7rem;color:#d97706;margin-top:2px}
+.hp-bar{height:6px;background:rgba(255,255,255,.1);border-radius:3px;margin-top:4px;overflow:hidden}
+.hp-fill{height:100%;background:linear-gradient(90deg,#ef4444,#f59e0b);border-radius:3px;transition:width .3s}
+.btn{width:100%;border:none;padding:14px;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;color:#fff;margin-top:8px;transition:all .2s}
+.btn:active{transform:scale(.96)}
+.btn-serve{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.btn-next{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.result{text-align:center;padding:16px}
+.result .stars{font-size:2rem;margin:6px 0}
+.result .msg{font-size:1rem;margin:6px 0}
+.result .pts{color:#fbbf24;font-weight:700}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.skill{background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);border-radius:10px;padding:8px;text-align:center;cursor:pointer;transition:all .2s;font-size:.75rem}
+.skill:hover{border-color:rgba(139,92,246,.5)}
+.skill .sk-name{font-weight:600;color:#c4b5fd}
+.skill .sk-cost{color:#7c3aed;font-size:.65rem}
+</style></head><body>
+<div class="c">
+<h1>ラーメンRPG</h1>
+<div class="bar">
+<div class="bar-item"><div class="bar-label">所持金</div><div class="bar-val" id="gold">500</div></div>
+<div class="bar-item"><div class="bar-label">名声</div><div class="bar-val" id="fame">0</div></div>
+<div class="bar-item"><div class="bar-label">レベル</div><div class="bar-val" id="lv">1</div></div>
+<div class="bar-item"><div class="bar-label">客数</div><div class="bar-val" id="served">0</div></div>
+</div>
+<div id="game"></div>
+</div>
+<script>
+const broths=[
+  {name:'醤油',emoji:'🟤',umami:3,bold:1,light:2},
+  {name:'味噌',emoji:'🟠',umami:2,bold:3,light:0},
+  {name:'塩',emoji:'⚪',umami:1,bold:0,light:3},
+  {name:'豚骨',emoji:'🦴',umami:2,bold:3,light:0},
+  {name:'鶏白湯',emoji:'🐔',umami:3,bold:2,light:1},
+  {name:'辛味噌',emoji:'🔴',umami:1,bold:3,light:0}
+];
+const noodles=[
+  {name:'細麺',emoji:'🍜',umami:0,bold:0,light:3},
+  {name:'太麺',emoji:'🍝',umami:1,bold:2,light:0},
+  {name:'ちぢれ麺',emoji:'〰️',umami:1,bold:1,light:1}
+];
+const toppings=[
+  {name:'チャーシュー',emoji:'🥩',umami:2,bold:2,light:0},
+  {name:'煮卵',emoji:'🥚',umami:2,bold:1,light:1},
+  {name:'ネギ',emoji:'🟢',umami:0,bold:0,light:2},
+  {name:'メンマ',emoji:'🎋',umami:1,bold:1,light:1},
+  {name:'海苔',emoji:'🟫',umami:2,bold:0,light:1},
+  {name:'コーン',emoji:'🌽',umami:0,bold:0,light:2}
+];
+const custs=[
+  {name:'サラリーマン太郎',emoji:'👔',want:'こってりガツンとくるやつ',pref:{umami:3,bold:6,light:1}},
+  {name:'OL花子',emoji:'👩‍💼',want:'あっさりヘルシーなラーメン',pref:{umami:2,bold:1,light:6}},
+  {name:'ラーメン評論家',emoji:'🧐',want:'旨味の深さを見せてくれ',pref:{umami:7,bold:2,light:2}},
+  {name:'大学生',emoji:'🎓',want:'とにかくガッツリ！',pref:{umami:2,bold:5,light:1}},
+  {name:'おばあちゃん',emoji:'👵',want:'優しい味がいいのよ',pref:{umami:3,bold:0,light:5}},
+  {name:'外国人観光客',emoji:'🌍',want:'本物の日本のラーメンを！',pref:{umami:4,bold:3,light:2}}
+];
+const skillDefs=[
+  {name:'出汁マスター',desc:'旨味+1',cost:300,effect:'umami'},
+  {name:'火力アップ',desc:'コク+1',cost:300,effect:'bold'},
+  {name:'清流の技',desc:'あっさり+1',cost:300,effect:'light'},
+  {name:'笑顔接客',desc:'評価+1',cost:500,effect:'bonus'}
+];
+let g={gold:500,fame:0,lv:1,served:0,phase:'cook',selBroth:null,selNoodle:null,selToppings:[],cust:null,skills:{umami:0,bold:0,light:0,bonus:0},exp:0};
+function pickCust(){return custs[Math.floor(Math.random()*custs.length)]}
+function updateBar(){
+  document.getElementById('gold').textContent=g.gold;
+  document.getElementById('fame').textContent=g.fame;
+  document.getElementById('lv').textContent=g.lv;
+  document.getElementById('served').textContent=g.served;
+}
+function render(){
+  updateBar();const el=document.getElementById('game');
+  if(g.phase==='cook'){
+    if(!g.cust)g.cust=pickCust();
+    const c=g.cust;
+    el.innerHTML=`
+    <div class="cust"><div class="cust-emoji">${c.emoji}</div><div class="cust-info"><div class="cust-name">${c.name}</div><div class="cust-want">「${c.want}」</div></div></div>
+    <div class="bowl">🍜</div>
+    <div class="panel"><h2>スープ</h2><div class="grid3">${broths.map((b,i)=>`<div class="opt ${g.selBroth===i?'sel':''}" onclick="g.selBroth=${i};render()"><div class="opt-emoji">${b.emoji}</div><div class="opt-name">${b.name}</div></div>`).join('')}</div></div>
+    <div class="panel"><h2>麺</h2><div class="grid3">${noodles.map((n,i)=>`<div class="opt ${g.selNoodle===i?'sel':''}" onclick="g.selNoodle=${i};render()"><div class="opt-emoji">${n.emoji}</div><div class="opt-name">${n.name}</div></div>`).join('')}</div></div>
+    <div class="panel"><h2>トッピング (2つまで)</h2><div class="grid3">${toppings.map((t,i)=>`<div class="opt ${g.selToppings.includes(i)?'sel':''}" onclick="toggleTop(${i})"><div class="opt-emoji">${t.emoji}</div><div class="opt-name">${t.name}</div></div>`).join('')}</div></div>
+    ${g.selBroth!==null&&g.selNoodle!==null&&g.selToppings.length>0?`<button class="btn btn-serve" onclick="serve()">提供する！</button>`:''}`;
+  }else if(g.phase==='result'){
+    el.innerHTML=g.resultHTML;
+  }else if(g.phase==='skills'){
+    el.innerHTML=`<div class="panel"><h2>スキルアップ (所持金: ${g.gold}G)</h2><div class="skills">${skillDefs.map((s,i)=>`<div class="skill" onclick="buySkill(${i})"><div class="sk-name">${s.name}</div><div>${s.desc} (Lv${g.skills[s.effect]})</div><div class="sk-cost">${s.cost}G</div></div>`).join('')}</div></div><button class="btn btn-next" onclick="nextCust()">次のお客様へ</button>`;
+  }
+}
+function toggleTop(i){const idx=g.selToppings.indexOf(i);if(idx>=0)g.selToppings.splice(idx,1);else if(g.selToppings.length<2)g.selToppings.push(i);render()}
+function serve(){
+  const b=broths[g.selBroth],n=noodles[g.selNoodle];
+  let um=b.umami+n.umami+g.skills.umami,bo=b.bold+n.bold+g.skills.bold,li=b.light+n.light+g.skills.light;
+  g.selToppings.forEach(i=>{um+=toppings[i].umami;bo+=toppings[i].bold;li+=toppings[i].light});
+  const w=g.cust.pref,diff=Math.abs(um-w.umami)+Math.abs(bo-w.bold)+Math.abs(li-w.light);
+  let stars=diff<=2?5:diff<=4?4:diff<=6?3:diff<=9?2:1;
+  stars=Math.min(5,stars+g.skills.bonus);
+  const reward=stars*80+g.lv*20;
+  g.gold+=reward;g.fame+=stars*2;g.served++;g.exp+=stars;
+  if(g.exp>=g.lv*5){g.lv++;g.exp=0}
+  const msgs=['神の一杯...！','素晴らしいラーメンだ！','うん、美味いね！','まあまあかな...','うーん...修行が必要だな'];
+  g.resultHTML=`<div class="result"><div style="font-size:4rem">🍜</div><div class="stars">${'⭐'.repeat(stars)}</div><div class="msg">${g.cust.emoji}「${msgs[5-stars]}」</div><div class="pts">+${reward}G / 名声+${stars*2}</div></div><button class="btn btn-next" onclick="g.phase='skills';render()">スキル画面へ</button>`;
+  g.phase='result';render();
+}
+function buySkill(i){const s=skillDefs[i];if(g.gold>=s.cost){g.gold-=s.cost;g.skills[s.effect]++;render()}}
+function nextCust(){g.phase='cook';g.selBroth=null;g.selNoodle=null;g.selToppings=[];g.cust=pickCust();render()}
+render();
+</script></body></html>
