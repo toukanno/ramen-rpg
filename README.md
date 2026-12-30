@@ -19,3 +19,11 @@ open index.html
 
 - ブラウザだけで完結するラーメンRPGアプリ
 - データはlocalStorageに保存（該当する場合）
+
+## デモ
+
+https://toukanno.github.io/ramen-rpg/
+
+## ライセンス
+
+[MIT License](LICENSE)
